@@ -42,41 +42,22 @@ Ký hiệu: ✅ Đã xác nhận hoạt động trong phạm vi thử nghiệm; 
 |---|---|---|
 | EDK2 / UEFI | ✅ | Đã khởi động trên thiết bị thật |
 | WinPE ARM64 | ✅ | Chạy được mã chẩn đoán trong môi trường Windows |
-| Ứng dụng chẩn đoán ARM64 | ✅ | Thu thập thông tin hệ thống và lưu báo cáo |
+| Khởi động Windows cơ bản | ✅ | Vào giao diện CMD |
 | UFS trong WinPE | 🟡 | Đã xác nhận đường dẫn lưu/đọc lại báo cáo; chưa chứng minh toàn bộ chức năng lưu trữ |
 | PearlUFS | 🟡 | Driver boot-start đã được tích hợp và truy vấn dịch vụ |
 | Logical drives / volume | 🟡 | WinPE nhận các ổ logic; cần xác minh ánh xạ và mount ổ đích |
 | ACPI | 🟡 | Đọc được FACP, APIC, DSDT, SSDT; chưa hoàn thiện mô tả thiết bị |
-| CPU / SMP | 🟡 | Probe hiện báo 1 CPU / 1 group; chưa xác nhận đầy đủ đa nhân |
+| CPU / SMP | 🟡 | Hiện tại chỉ nhận 1 CPU chưa rõ lý do |
 | USB xHCI | 🟡 | Có kết quả phục hồi controller ở giai đoạn UEFI; chưa xác nhận USB hoạt động trong Windows |
 | DISM | 🟡 | Đã nghiên cứu bộ thành phần; lần thử R304 chưa thực thi thành công |
-| Windows Desktop native | 🔴 | Chưa khởi động ổn định; từng gặp INACCESSIBLE_BOOT_DEVICE (0x7B) |
-| Màn hình / GOP / WDDM | 🟡 | Đã thử nghiệm nhiều phương án; chưa xác nhận desktop hiển thị |
+| Windows Desktop native | 🔴 | Chưa khởi động ổn định |
+| Màn hình / GOP / WDDM | 🟡 | Chưa ổn định thiếu driver cảm ứng |
 | USB OTG / bàn phím / chuột | 🔴 | Chưa xác nhận hoạt động trong Windows |
-| Wi-Fi | 🟡 | Đang nghiên cứu từ nguồn và firmware Ubuntu; chưa hoạt động trong Windows |
-| SSH / điều khiển từ xa | ⚪ | Mục tiêu kết nối mạng tối thiểu để chẩn đoán |
-| Touchscreen | ⚪ | Chưa xác nhận |
+| Wi-Fi | 🟡 | Chưa hoạt động |
 | GPU acceleration | ⚪ | Chưa có driver WDDM hoạt động được xác nhận |
 | Audio / Bluetooth / modem | ⚪ | Chưa xác nhận |
 | Pin, sạc, quản lý nguồn | ⚪ | Cần phát triển và kiểm thử |
 
-## 4. Kiến trúc dự án
-
-```mermaid
-flowchart TD
-    A[MediaTek ARM64 hardware] --> B[Boot chain]
-    B --> C[EDK2 UEFI]
-    C --> D[ACPI and UEFI protocols]
-    D --> E[Windows Boot Manager]
-    E --> F[Windows ARM64 kernel / WinPE]
-    F --> G[PearlUFS and storage stack]
-    F --> H[Diagnostic applications]
-    G --> I[Target Windows volume]
-    H --> J[Persistent diagnostic reports]
-    I -. Future milestone .-> K[Windows Desktop]
-```
-
-Sơ đồ mô tả kiến trúc mục tiêu và đường dẫn chẩn đoán đang nghiên cứu, không khẳng định tất cả thành phần đã hoàn thiện.
 
 ## 5. Những kết quả đã đạt được
 
@@ -96,13 +77,6 @@ Môi trường đang nghiên cứu thuộc nhánh Windows build 26100. Các bả
 
 ### 5.3. UFS và lưu trữ native
 
-PearlUFS là hướng phát triển driver lưu trữ dành riêng cho nền tảng pearl.
-
-Các kết quả R304:
-
-- Dịch vụ PearlUFS được cấu hình boot-start (Start=0), nhóm SCSI Miniport.
-- Có đường dẫn driver pearlufs.sys trong DriverStore.
-- Truy vấn dịch vụ không trả lỗi (SERVICE_QUERY_ERROR=0).
 - Các thành phần storufs, disk, partmgr, volmgr, mountmgr và Ntfs có thể được truy vấn.
 - WinPE ghi nhận logical drives và volume đích ở trạng thái online.
 - Báo cáo chẩn đoán 8.503 byte được lưu và đọc lại thành công trên UFS; CRC32: B035D4F8.
@@ -113,11 +87,8 @@ Các kết quả này xác nhận khả năng thực thi chẩn đoán và lưu 
 
 Đã đọc được các bảng ACPI FACP, APIC, DSDT và SSDT từ môi trường Windows. Việc này cung cấp nền tảng để nghiên cứu nhận diện thiết bị, tài nguyên MMIO, interrupt và quản lý nguồn.
 
-Probe R304 hiện báo 1 CPU / 1 group. Việc đưa toàn bộ nhân CPU vào hoạt động và kiểm tra ổn định SMP vẫn là mục tiêu tiếp theo.
+WinPE hiện báo 1 CPU / 1 group. Việc đưa toàn bộ nhân CPU vào hoạt động và kiểm tra ổn định SMP vẫn theo.
 
-### 5.5. USB
-
-Các thử nghiệm firmware thuộc nhánh R240–R244 ghi nhận trạng thái R244_XHCI_RECOVERED và kết quả cài đặt giao diện firmware thành công. Đây là tiến bộ ở tầng controller/firmware, chưa phải bằng chứng USB HID, OTG hoặc thiết bị lưu trữ USB đã sử dụng được trong Windows.
 
 ### 5.6. Hiển thị
 
@@ -131,19 +102,7 @@ Driver Linux không thể sử dụng trực tiếp như driver Windows; cần l
 
 ## 6. Nhật ký phát triển
 
-| Mốc | Nội dung |
-|---|---|
-| R10Dxx | Nghiên cứu EDK2, UFS, DMA và tính ổn định firmware |
-| R161–R164 | Thử nghiệm GDI, display, resolution và VGA probe |
-| R206 | Checkpoint phát triển và kiểm tra tiếp nối |
-| R220 | Phát triển, đóng gói và kiểm tra hướng native UFS ARM64 |
-| R240–R244 | Chẩn đoán USB xHCI và phục hồi controller ở firmware |
-| R241-D51–D53 | Thu thập firmware, nguồn Wi-Fi và kernel tham chiếu Ubuntu |
-| R292 | Checkpoint Windows native; lỗi boot disk 0x7B vẫn là vấn đề |
-| R301–R303 | Chuẩn bị WinPE ARM64 và nghiên cứu tích hợp DISM |
-| R304 | WinPE thực thi probe, nhận volume, lưu và đọc lại báo cáo UFS; DISM còn bị chặn ở bước tìm ký tự ổ đĩa |
-
-Các mốc trên là nhật ký nghiên cứu chọn lọc, không phải danh sách bản phát hành công khai.
+V.0.1 : Nghiên cứu EDK2, UFS, DMA và tính ổn định firmware
 
 ## 7. Vấn đề đang xử lý
 
