@@ -6,7 +6,7 @@
 ![Milestone](https://img.shields.io/badge/Milestone-WoP--R304-blue)
 ![Status](https://img.shields.io/badge/Status-Experimental-yellow)
 
-> **Cập nhật lần cuối:** 29/12/2026 (UTC+7)    
+> **Cập nhật lần cuối:** 30/12/2026 (UTC+7)    
 > **Maintainer:** [quangkyad](https://github.com/quangkyad)  
 > **Trạng thái:** Nghiên cứu và phát triển
 
@@ -41,12 +41,11 @@ Ký hiệu: ✅ Đã xác nhận hoạt động trong phạm vi thử nghiệm; 
 | EDK2 / UEFI | ✅ | Đã khởi động trên thiết bị thật |
 | WinPE ARM64 | ✅ | Chạy được mã chẩn đoán trong môi trường Windows |
 | Khởi động Windows cơ bản | ✅ | Vào giao diện CMD |
-| UFS trong WinPE | 🟡 | Đã xác nhận đường dẫn lưu/đọc lại báo cáo; chưa chứng minh toàn bộ chức năng lưu trữ |
-| Logical drives / volume | 🟡 | WinPE nhận các ổ logic; cần xác minh ánh xạ và mount ổ đích |
-| ACPI | 🟢 | Đọc được FACP, APIC, DSDT, SSDT; Hoàn thiện mô tả thiết bị |
-| CPU / SMP | 🟢 | Toàn bộ CPU hoạt động |
-| USB xHCI | 🟢 | Hoàn thiện |
-| Windows Desktop native | 🟢 | Khởi động ổn định |
+| UFS | ✅ | Đạt 27 mb/s |
+| ACPI | ✅ | Đọc được FACP, APIC, DSDT, SSDT; Hoàn thiện mô tả thiết bị |
+| CPU / SMP | ✅ | Toàn bộ CPU hoạt động |
+| USB xHCI | ✅ | Hoàn thiện |
+| Windows Desktop native | ✅ | Khởi động ổn định |
 | Màn hình / GOP / WDDM | 🟡 | thiếu driver cảm ứng |
 | USB OTG / bàn phím / chuột | 🔴 | Chưa xác nhận hoạt động trong Windows |
 | Wi-Fi | 🟡 | Chưa hoạt động |
@@ -130,4 +129,4 @@ Các đóng góp hữu ích gồm nghiên cứu EDK2/ACPI trên MediaTek, driver
 Windows và các thành phần Microsoft thuộc quyền sở hữu của các bên tương ứng. Mã nguồn, firmware và driver bên thứ ba tuân theo giấy phép riêng. Giấy phép của mã nguồn do dự án phát triển sẽ được công bố khi có quyết định chính thức; không mặc định toàn bộ repository được cấp phép MIT hay GPL.
 
 
-**Last updated: 2026-12-29 ·**
+**Last updated: 2026-12-30 ·**
