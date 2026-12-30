@@ -43,16 +43,15 @@ Ký hiệu: ✅ Đã xác nhận hoạt động trong phạm vi thử nghiệm; 
 | Khởi động Windows cơ bản | ✅ | Vào giao diện CMD |
 | UFS trong WinPE | 🟡 | Đã xác nhận đường dẫn lưu/đọc lại báo cáo; chưa chứng minh toàn bộ chức năng lưu trữ |
 | Logical drives / volume | 🟡 | WinPE nhận các ổ logic; cần xác minh ánh xạ và mount ổ đích |
-| ACPI | 🟡 | Đọc được FACP, APIC, DSDT, SSDT; chưa hoàn thiện mô tả thiết bị |
-| CPU / SMP | 🟡 | Hiện tại chỉ nhận 1 CPU chưa rõ lý do |
-| USB xHCI | 🟡 | Có kết quả phục hồi controller ở giai đoạn UEFI; chưa xác nhận USB hoạt động trong Windows |
-| Windows Desktop native | 🔴 | Chưa khởi động ổn định |
-| Màn hình / GOP / WDDM | 🟡 | Chưa ổn định thiếu driver cảm ứng |
+| ACPI | 🟢 | Đọc được FACP, APIC, DSDT, SSDT; Hoàn thiện mô tả thiết bị |
+| CPU / SMP | 🟢 | Toàn bộ CPU hoạt động |
+| USB xHCI | 🟢 | Hoàn thiện |
+| Windows Desktop native | 🟢 | Khởi động ổn định |
+| Màn hình / GOP / WDDM | 🟡 | thiếu driver cảm ứng |
 | USB OTG / bàn phím / chuột | 🔴 | Chưa xác nhận hoạt động trong Windows |
 | Wi-Fi | 🟡 | Chưa hoạt động |
-| GPU acceleration | ⚪ | Chưa có driver WDDM hoạt động được xác nhận |
 | Audio / Bluetooth / modem | ⚪ | Chưa xác nhận |
-| Pin, sạc, quản lý nguồn | ⚪ | Cần phát triển và kiểm thử |
+| Pin, sạc, quản lý nguồn | ⚪ | Chưa phát triển |
 
 
 ## 4. Những kết quả đã đạt được
