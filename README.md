@@ -46,7 +46,7 @@ Ký hiệu: ✅ Đã xác nhận hoạt động trong phạm vi thử nghiệm; 
 | CPU / SMP | ✅ | Toàn bộ CPU hoạt động |
 | USB xHCI | ✅ | Hoàn thiện |
 | Windows Desktop native | ✅ | Khởi động ổn định |
-| Màn hình / GOP / WDDM | 🟡 | thiếu driver cảm ứng |
+| Màn hình / GOP / WDDM | ✅ | hoạt động ổn định |
 | USB OTG / bàn phím / chuột | 🔴 | Chưa xác nhận hoạt động trong Windows |
 | Wi-Fi | 🟡 | Chưa hoạt động |
 | Audio / Bluetooth / modem | ⚪ | Chưa xác nhận |
@@ -90,15 +90,15 @@ WinPE hiện báo 1 CPU / 1 group. Việc đưa toàn bộ nhân CPU vào hoạt
 
 ### Giai đoạn B — Windows ARM64 native 🔵
 
-- [ ] Khởi động Windows đầy đủ từ UFS.
-- [ ] Xác nhận desktop và giao diện đăng nhập.
-- [ ] Hoàn thiện ACPI và hỗ trợ đa nhân.
-- [ ] Kiểm thử reboot, shutdown và khởi động lặp lại.
+- [x] Khởi động Windows đầy đủ từ UFS.
+- [x] Xác nhận desktop và giao diện đăng nhập.
+- [x] Hoàn thiện ACPI và hỗ trợ đa nhân.
+- [x] Kiểm thử reboot, shutdown và khởi động lặp lại.
 
 ### Giai đoạn C — Driver và ngoại vi 🔴
 - [ ] USB xHCI, OTG, bàn phím và chuột.
 - [ ] Wi-Fi tối thiểu và SSH.
-- [ ] Màn hình, cảm ứng và GPU.
+- [x] Màn hình, cảm ứng và GPU.
 - [ ] Âm thanh, Bluetooth và các cảm biến.
 - [ ] Pin, sạc, nhiệt độ và quản lý nguồn.
 - [ ] Đánh giá khả năng hỗ trợ modem, camera và APU/NPU.
