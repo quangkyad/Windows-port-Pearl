@@ -88,7 +88,7 @@ WinPE hiện báo 1 CPU / 1 group. Việc đưa toàn bộ nhân CPU vào hoạt
 - [x] Khởi động EDK2 trên thiết bị thật.
 - [x] Thực thi chương trình chẩn đoán Windows ARM64.
 
-### Giai đoạn B — Windows ARM64 native 🔵
+### Giai đoạn B — Windows ARM64 native ✅
 
 - [x] Khởi động Windows đầy đủ từ UFS.
 - [x] Xác nhận desktop và giao diện đăng nhập.
